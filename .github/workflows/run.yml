@@ -5,10 +5,9 @@ on:
       - main
   workflow_dispatch:
   schedule:
-    # UTC 02:35 / 14:35，对应北京时间 10:35 / 22:35
-    # 两个时间点互为备用，避免单次定时事件被丢弃后整天不执行
+    # 每日一次：UTC 02:35，对应北京时间 10:35
+    # 具体执行时刻由下方 random delay 在 0-60 分钟内随机，避开固定时间点
     - cron: 35 2 * * *
-    - cron: 35 14 * * *
 permissions:
   contents: write
 jobs:
@@ -16,8 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: user
     steps:
-      - name: 🔀 random delay 0-300 seconds
-        run: sleep $((RANDOM % 301))
+      - name: 🔀 random delay 0-3600 seconds
+        run: sleep $((RANDOM % 3601))
 
       - name: 🔌 Check out code
         uses: actions/checkout@main
