@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   schedule:
     # 每日一次：UTC 02:35，对应北京时间 10:35
-    # 具体执行时刻由下方 random delay 在 0-60 分钟内随机，避开固定时间点
+    # 实际执行时刻 = 基准时间 + 0-10 分钟随机 + GitHub 排队抖动
     - cron: 35 2 * * *
 permissions:
   contents: write
@@ -15,8 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: user
     steps:
-      - name: 🔀 random delay 0-3600 seconds
-        run: sleep $((RANDOM % 3601))
+      - name: 🔀 random delay 0-600 seconds
+        run: sleep $((RANDOM % 601))
 
       - name: 🔌 Check out code
         uses: actions/checkout@main
