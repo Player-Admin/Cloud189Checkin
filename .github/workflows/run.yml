@@ -1,12 +1,10 @@
 name: Cloud check in action
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
   schedule:
     # 每日一次：UTC 02:35，对应北京时间 10:35
     # 实际执行时刻 = 基准时间 + 0-10 分钟随机 + GitHub 排队抖动
+    # 不保留 push 触发：keep-alive 空提交不再重复跑一遍签到，避免浪费 Actions 分钟数
     - cron: 35 2 * * *
 permissions:
   contents: write
